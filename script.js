@@ -192,16 +192,33 @@ function init(){
   setInterval(()=>{ if(!document.hidden && $('#movieModal').hidden && $('#seatModal').hidden){state.heroIndex=(state.heroIndex+1)%4;renderHero()} },7000);
 }
 
-function applyTheme(){
-  const light=localStorage.getItem('cinebook_theme')==='light';
-  document.body.classList.toggle('light-theme',light);
-  const button=$('#themeToggle');
-  if(button) button.textContent=light?'🌙 Dark':'☀️ Light';
+function applyTheme() {
+  const theme = localStorage.getItem("cinebook_theme") || "dark";
+
+  document.body.classList.toggle(
+    "light-theme",
+    theme === "light"
+  );
+
+  const themeButton = document.getElementById("themeToggle");
+
+  if (themeButton) {
+    themeButton.textContent =
+      theme === "light" ? "🌙 Dark" : "☀️ Light";
+  }
 }
 
-function toggleTheme(){
-  const next=document.body.classList.contains('light-theme')?'dark':'light';
-  localStorage.setItem('cinebook_theme',next); applyTheme(); showToast(`${next==='light'?'Light':'Dark'} theme enabled`);
+function toggleTheme() {
+  const currentTheme =
+    document.body.classList.contains("light-theme")
+      ? "light"
+      : "dark";
+
+  const newTheme =
+    currentTheme === "light" ? "dark" : "light";
+
+  localStorage.setItem("cinebook_theme", newTheme);
+  applyTheme();
 }
 
 document.addEventListener('DOMContentLoaded',init);

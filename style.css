@@ -15,3 +15,91 @@ body.light-theme .topbar{background:rgba(255,255,255,.9);border-bottom-color:#d4
 :root{--bg:#f5fbff;--panel:#ffffff;--panel2:#edf8ff;--pink:#0b9ed0;--red:#078dcc;--text:#183142;--muted:#748895;--line:#d6e6ee;--hero-c1:#0b7eae;--hero-c2:#79d4ed;--shadow:0 18px 50px rgba(20,105,138,.14)}
 body{background:linear-gradient(140deg,#f7fcff 0%,#e9f8ff 52%,#fff 100%);color:var(--text)}.topbar{background:rgba(255,255,255,.94);border-bottom-color:#dbeaf1}.brand span{color:#183142}.brand b,.footer-brand b{color:#078dcc}.nav-links a{color:#546c78}.nav-links a:hover,.nav-links a.active{color:#078dcc}.nav-actions{background:#f0f9fd;border-color:#d6e6ee}.city-pill,.btn-ghost,.theme-toggle{background:#fff;color:#183142;border-color:#c7dce6}.btn-red{background:linear-gradient(135deg,#24b6e4,#078dcc);box-shadow:0 9px 22px rgba(7,141,204,.2)}.hero{background-image:linear-gradient(90deg,rgba(10,56,78,.88),rgba(10,56,78,.46) 48%,rgba(10,56,78,.08) 80%),linear-gradient(130deg,var(--hero-c1),var(--hero-c2))}.eyebrow{background:#078dcc}.section-kicker{color:#078dcc}.movie-card,.theatre-card{background:#fff;border-color:#d6e6ee;box-shadow:0 7px 25px rgba(20,105,138,.06)}.movie-card:hover,.movie-card:focus{border-color:#24b6e4;box-shadow:0 18px 35px rgba(7,141,204,.13)}.filters input,.filters select{background:#fff;color:#183142;border-color:#c7dce6}.offer-card{border-color:#c7dce6}.time-row button{background:#e9f8ff;color:#087ba8;border-color:#a9d9ea}.time-row button:hover{background:#078dcc;border-color:#078dcc}footer{background:#eef8fc;border-color:#d6e6ee}.modal-card{background:#fff;color:#183142;border-color:#d6e6ee}.modal-close{background:#fff;color:#183142;border-color:#d6e6ee}.modal-backdrop{background:rgba(27,74,94,.32)}.city-menu{background:#fff;border-color:#d6e6ee}.city-list button{color:#38525f}.city-list button:hover,.city-list button.chosen{background:#e9f8ff}.summary-card input,.auth-card input{background:#fff;color:#183142;border-color:#c7dce6}
 .get-started-card{width:min(430px,100%);text-align:center;padding:30px 40px}.get-started-card h2{margin:0 0 18px;font-size:18px}.auth-subtitle{font-size:12px;color:#748895;margin:-8px 0 20px}.social-login{width:100%;height:48px;background:#fff;border:1px solid #9aa5aa;border-radius:4px;color:#45545b;margin:8px 0;font-weight:500;display:flex;align-items:center;justify-content:center;gap:12px}.social-login:hover{border-color:#078dcc;background:#f4fbfe}.social-google{font-size:20px;color:#4285f4}.or-divider{display:flex;align-items:center;gap:12px;color:#75838a;font-size:12px;margin:20px 0}.or-divider:before,.or-divider:after{content:'';height:1px;background:#e0e5e8;flex:1}.mobile-login{display:flex;align-items:center;gap:8px;border-bottom:1px solid #c8d2d6;padding:8px 0;margin-bottom:18px;text-align:left}.mobile-login span{font-size:13px;color:#5b6970;white-space:nowrap}.mobile-login input{border:0!important;padding:8px 0!important;margin:0!important;outline:0;width:100%}.email-fallback{display:none!important}.terms-note{color:#8a9499;font-size:10px;line-height:1.5;margin:35px 0 0}.account-panel{position:relative;z-index:1;width:min(430px,100%);height:min(100vh,760px);overflow:auto;background:#fff;color:#26343b;box-shadow:-10px 0 45px rgba(20,105,138,.16);margin-left:auto}.account-panel h2{font-size:18px;padding:18px 16px;margin:0;border-bottom:1px solid #e6ecef}.account-close{position:absolute;right:14px;top:12px;border:0;background:transparent;color:#52636b;font-size:24px}.account-promo{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #e5ecef}.promo-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#e8f6fc;font-size:21px}.account-promo p{flex:1;margin:0;color:#788a94;font-size:13px;line-height:1.4}.account-promo button{border:1px solid #078dcc;background:#fff;color:#078dcc;border-radius:8px;padding:9px;font-size:11px}.account-list button{width:100%;border:0;border-bottom:1px solid #e8edef;background:#fff;min-height:60px;display:flex;align-items:center;gap:15px;padding:10px 16px;text-align:left;color:#33464f;font-size:15px}.account-list button:hover,.account-list .highlight-item{background:#f1f2f2}.account-list button span{flex:1}.account-list button small{display:block;color:#829099;font-size:11px;margin-top:2px}.account-list button b{font-weight:400;color:#64757e}.account-list .muted-item{color:#aeb8bc}.account-list .muted-item small{color:#c2c9cc}
+
+:root {
+  --bg: #17110B;
+  --surface: #241A10;
+  --surface-light: #302316;
+  --text: #FFF3D6;
+  --muted: #C8B99D;
+  --primary: #E63946;
+  --accent: #F4B942;
+  --pop: #2A9D8F;
+  --line: #4A3825;
+
+  /* Existing variable names used by CineBook */
+  --panel: #241A10;
+  --panel2: #302316;
+  --pink: #F4B942;
+  --red: #E63946;
+  --green: #2A9D8F;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+}
+
+.topbar,
+.nav-actions,
+.movie-card,
+.theatre-card,
+.modal-card,
+.account-panel {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.btn-red {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-red:hover {
+  background: #f04b57;
+}
+
+.section-kicker,
+.brand b,
+.footer-brand b,
+.rating,
+.card-rating {
+  color: var(--accent);
+}
+
+.time-row button {
+  background: rgba(42, 157, 143, 0.16);
+  color: #9fe5d9;
+  border: 1px solid var(--pop);
+}
+
+.time-row button:hover {
+  background: var(--pop);
+  color: white;
+}
+
+.filters input,
+.filters select,
+.auth-card input,
+.summary-card input {
+  background: #1d150d;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.theme-toggle {
+  background: var(--surface-light);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--accent);
+  color: #17110B;
+}
