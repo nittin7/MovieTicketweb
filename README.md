@@ -1,84 +1,62 @@
-# CineBook 🎬
-
-CineBook is a frontend-only movie ticket booking website built with **plain HTML, CSS and JavaScript**. It is designed to feel like a small real product while still being easy for a student to open, read and modify.
-
-## Files
-
-```text
+CineBook
+CineBook is a frontend-only movie ticket booking website built with plain HTML, CSS and JavaScript.
+Current design
+- White and sky-blue responsive interface
+- Home, Movies, Theatres and Offers sections
+- Search, city selection and light/dark theme controls
+- Fictional movie cards with original gradient artwork
+- Automatic featured movie slider
+- Interactive theatre showtimes and seat map
+- Live seat count and ticket total
+- Customer validation, booking confirmation and printable ticket
+- Offer-code copy buttons
+Sign-in experience
+The Sign In button opens a Get Started panel with demo options inspired by the supplied reference design:
+- Continue with Google
+- Continue with Email
+- Continue with Apple
+- Indian mobile number login with +91
+- Terms and Privacy Policy text
+After a demo login, the button changes to Account. The account menu contains Notifications, Your Orders, Your Wishlist, Stream Library, Play Credit Card, Help & Support, Accounts & Settings, Rewards and BookAChange.
+Folder structure
 MovieTicket/
 ├── index.html
-├── script.js
 ├── style.css
+├── script.js
 └── README.md
-```
+How to run
+1. Keep all files in the same MovieTicket folder.
+2. Double-click index.html.
+3. Open it in Chrome, Edge or Firefox.
+No Node.js, npm, XAMPP, Live Server or backend is required.
+How to update the code
+Change colours
+Open style.css and edit the white-and-sky-blue colour section near the bottom:
+:root {
+  --bg: #f5fbff;
+  --pink: #0b9ed0;
+  --red: #078dcc;
+  --text: #183142;
+}
+Save the file and refresh the browser.
+Change movies
+Open script.js and edit the movies array near the top:
+title: 'Veera Nayagan',
+genres: ['Action', 'Drama'],
+lang: 'Tamil',
+rating: 8.5,
+c1: '#30121d',
+c2: '#0f5e61'
+c1 and c2 control the poster gradient colours.
+Change theatres and offers
+Edit the theatres array to change theatre names, cities, prices and showtimes. Edit the offers array to add or change coupon codes.
+Browser storage
+CineBook stores demo data in localStorage: cinebook_city, cinebook_theme, cinebook_user, cinebook_booked, cinebook_bookings and cinebook_last.
 
-## Features
-
-- Responsive dark movie-booking UI
-- Sticky navbar with mobile hamburger menu
-- Expandable movie search
-- City picker saved in `localStorage`
-- Rotating featured-movie hero section
-- Movie search and genre filters
-- Theatre cards with show times
-- Date and show-time selection
-- Interactive A-H × 10 seat map
-- Maximum 8-seat selection
-- Persistent booked seats using `localStorage`
-- Live ticket total calculation
-- Customer form validation
-- Booking ID generation
-- Printable movie ticket
-- Offer-code copy buttons
-- Demo sign-in form
-- No framework, backend, database or build step required
-
-## Run the project
-
-1. Download or clone the project.
-2. Keep all four files in the same folder.
-3. Double-click `index.html`.
-4. It opens directly in Chrome, Edge, Firefox or another modern browser.
-
-You do **not** need Node.js, npm, XAMPP, Live Server or any backend.
-
-## Local storage used
-
-CineBook stores demo data only inside the current browser:
-
-- `cinebook_city` — selected city
-- `cinebook_user` — signed-in email
-- `cinebook_booked` — seats already booked for each show
-- `cinebook_bookings` — completed booking history
-- `cinebook_last` — latest booking record
-
-To reset the demo, open browser DevTools → Application/Storage → Local Storage and clear the CineBook keys.
-
-## Suggested Git commits
-
-```bash
-git add index.html README.md
-git commit -m "feat: create CineBook page structure and documentation"
-
-git add style.css
-git commit -m "style: add responsive CineBook dark theme"
-
-git add script.js
-git commit -m "feat: add interactive movie booking flow"
-
+To reset the demo, open DevTools → Application/Storage → Local Storage and clear the CineBook values.
+Important limitation
+Google, Apple, email, mobile login and payment flows are simulated frontend actions. No real authentication, payment or server-side booking is performed.
+Git commands
+git add index.html style.css script.js README.md
+git commit -m "Update CineBook white sky-blue user interface"
 git push origin main
-```
-
-## GitHub repository
-
-Target repository: `https://github.com/nittin7/MovieTicket`
-
-If the repository uses `master` instead of `main`, replace the final command with:
-
-```bash
-git push origin master
-```
-
-## Notes
-
-This is a **frontend demo**. The checkout does not charge money, sign-in is not real authentication, and all bookings exist only in the browser that created them.
