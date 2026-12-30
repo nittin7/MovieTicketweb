@@ -129,7 +129,6 @@ function renderSeats(){
   $('#seatMap').innerHTML='ABCDEFGH'.split('').map(row=>`<div class="seat-row"><span>${row}</span>${Array.from({length:10},(_,i)=>{const s=`${row}${i+1}`;return `${i===5?'<i class="aisle"></i>':''}<button class="seat ${booked.has(s)?'booked':''} ${state.seats.includes(s)?'selected':''}" data-seat="${s}" ${booked.has(s)?'disabled':''}>${i+1}</button>`}).join('')}<span>${row}</span></div>`).join('');
   $('#selectedSeatText').textContent=state.seats.length?state.seats.join(', '):'None'; $('#seatTotal').textContent=money(state.seats.length*state.selectedTheatre.price); $('#seatProceed').disabled=!state.seats.length;
 }
-
 function openSummary(){
   const d=new Date(state.selectedDate+'T12:00:00');
   $('#bookingSummary').innerHTML=`<div class="summary-poster" style="--c1:${state.selectedMovie.c1};--c2:${state.selectedMovie.c2}">${state.selectedMovie.title}</div><dl><div><dt>Movie</dt><dd>${state.selectedMovie.title}</dd></div><div><dt>Theatre</dt><dd>${state.selectedTheatre.name}</dd></div><div><dt>Date & time</dt><dd>${d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})} • ${state.selectedTime}</dd></div><div><dt>Seats</dt><dd>${state.seats.join(', ')}</dd></div><div><dt>Amount</dt><dd>${money(state.seats.length*state.selectedTheatre.price)}</dd></div></dl>`;
@@ -157,8 +156,8 @@ function renderTicket(b){
 function initFilters(){
   const genres=[...new Set(movies.flatMap(m=>m.genres))].sort(); refs.genreFilter.innerHTML='<option value="all">All genres</option>'+genres.map(g=>`<option>${g}</option>`).join('');
 }
-
 function wireEvents(){
+  $('#themeToggle').addEventListener('click',toggleTheme);
   $('#menuBtn').addEventListener('click',()=>{const open=$('#navLinks').classList.toggle('open');$('#navActions').classList.toggle('open',open);$('#menuBtn').setAttribute('aria-expanded',open)});
   $$('.nav-links a').forEach(a=>a.addEventListener('click',()=>{$('#navLinks').classList.remove('open');$('#navActions').classList.remove('open')}));
   $('#searchToggle').addEventListener('click',()=>{ $('.search-wrap').classList.toggle('open'); if($('.search-wrap').classList.contains('open')) $('#navSearch').focus(); });
@@ -179,17 +178,30 @@ function wireEvents(){
   $('#seatMap').addEventListener('click',e=>{const b=e.target.closest('[data-seat]');if(!b||b.disabled)return;const s=b.dataset.seat;if(state.seats.includes(s))state.seats=state.seats.filter(x=>x!==s);else if(state.seats.length<8)state.seats.push(s);else return showToast('You can select up to 8 seats');renderSeats()});
   $('#seatProceed').addEventListener('click',openSummary);
   $('#checkoutForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const ok1=validateField(f.elements.name,v=>v.length>=3,'Enter at least 3 characters');const ok2=validateField(f.elements.email,v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),'Enter a valid email address');const ok3=validateField(f.elements.phone,v=>/^[6-9]\d{9}$/.test(v),'Enter a valid 10-digit Indian mobile number');if(ok1&&ok2&&ok3)completeBooking(f)});
-  $('#signInBtn').addEventListener('click',()=>setModal('loginModal',true));
-  $('#loginForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const ok1=validateField(f.elements.email,v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),'Enter a valid email');const ok2=validateField(f.elements.password,v=>v.length>=6,'Password must be at least 6 characters');if(ok1&&ok2){localStorage.setItem('cinebook_user',f.elements.email.value.trim());$('#signInBtn').textContent='Account';setModal('loginModal',false);showToast('Signed in successfully');f.reset()}});
+  $('#signInBtn').addEventListener('click',()=>localStorage.getItem('cinebook_user')?setModal('accountModal',true):setModal('loginModal',true));
+  $('#accountLoginButton').addEventListener('click',()=>{setModal('accountModal',false);setModal('loginModal',true)});
+  $('#loginForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const ok=validateField(f.elements.phone,v=>/^[6-9]\d{9}$/.test(v),'Enter a valid 10-digit mobile number');if(ok){localStorage.setItem('cinebook_user',f.elements.phone.value.trim());$('#signInBtn').textContent='Account';setModal('loginModal',false);showToast('Welcome to CineBook');f.reset()}});
+  $$('#loginModal [data-demo-login]').forEach(button=>button.addEventListener('click',()=>{localStorage.setItem('cinebook_user',button.dataset.demoLogin);$('#signInBtn').textContent='Account';setModal('loginModal',false);showToast(`Continued with ${button.dataset.demoLogin}`)}));
   $('#printTicket').addEventListener('click',()=>window.print()); $('#backHome').addEventListener('click',()=>{setModal('ticketModal',false);location.hash='home';window.scrollTo({top:0,behavior:'smooth'})});
-  document.addEventListener('click',e=>{if(e.target.matches('[data-close-modal]'))setModal('movieModal',false);if(e.target.matches('[data-close-seat]'))setModal('seatModal',false);if(e.target.matches('[data-close-summary]'))setModal('summaryModal',false);if(e.target.matches('[data-close-ticket]'))setModal('ticketModal',false);if(e.target.matches('[data-close-login]'))setModal('loginModal',false)});
+  document.addEventListener('click',e=>{if(e.target.matches('[data-close-modal]'))setModal('movieModal',false);if(e.target.matches('[data-close-seat]'))setModal('seatModal',false);if(e.target.matches('[data-close-summary]'))setModal('summaryModal',false);if(e.target.matches('[data-close-ticket]'))setModal('ticketModal',false);if(e.target.matches('[data-close-login]'))setModal('loginModal',false);if(e.target.matches('[data-close-account]'))setModal('accountModal',false)});
   window.addEventListener('scroll',()=>$('#topbar').classList.toggle('scrolled',window.scrollY>18));
 }
-
 function init(){
   refs.cityLabel.textContent=getCity(); if(localStorage.getItem('cinebook_user')) $('#signInBtn').textContent='Account';
-  initFilters(); renderCities(); renderHero(); renderMovies(); renderTheatres(); renderOffers(); wireEvents();
+  initFilters(); renderCities(); renderHero(); renderMovies(); renderTheatres(); renderOffers(); applyTheme(); wireEvents();
   setInterval(()=>{ if(!document.hidden && $('#movieModal').hidden && $('#seatModal').hidden){state.heroIndex=(state.heroIndex+1)%4;renderHero()} },7000);
+}
+
+function applyTheme(){
+  const light=localStorage.getItem('cinebook_theme')==='light';
+  document.body.classList.toggle('light-theme',light);
+  const button=$('#themeToggle');
+  if(button) button.textContent=light?'🌙 Dark':'☀️ Light';
+}
+
+function toggleTheme(){
+  const next=document.body.classList.contains('light-theme')?'dark':'light';
+  localStorage.setItem('cinebook_theme',next); applyTheme(); showToast(`${next==='light'?'Light':'Dark'} theme enabled`);
 }
 
 document.addEventListener('DOMContentLoaded',init);

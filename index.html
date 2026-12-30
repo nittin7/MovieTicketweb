@@ -36,6 +36,7 @@
         </div>
       </div>
 
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☀️ Light</button>
       <button class="btn btn-red btn-small" id="signInBtn">Sign In</button>
     </div>
   </header>
@@ -149,14 +150,33 @@
 
   <div class="modal" id="loginModal" hidden>
     <div class="modal-backdrop" data-close-login></div>
-    <section class="modal-card auth-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <section class="modal-card auth-card get-started-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
       <button class="modal-close" data-close-login aria-label="Close">×</button>
-      <span class="section-kicker">Welcome back</span><h2 id="loginTitle">Sign in to CineBook</h2>
+      <h2 id="loginTitle">Get Started</h2>
+      <p class="auth-subtitle">Sign in to save favourites, view bookings and unlock offers.</p>
+      <button class="social-login" type="button" data-demo-login="Google"><b class="social-google">G</b>Continue with Google</button>
+      <button class="social-login" type="button" data-demo-login="Email">✉️ <span>Continue with Email</span></button>
+      <button class="social-login" type="button" data-demo-login="Apple"> <span>Continue with Apple</span></button>
+      <div class="or-divider"><span>OR</span></div>
       <form id="loginForm" novalidate>
-        <label>Email<input name="email" type="email" placeholder="you@example.com" /><small class="field-error"></small></label>
-        <label>Password<input name="password" type="password" placeholder="Minimum 6 characters" /><small class="field-error"></small></label>
-        <button class="btn btn-red btn-wide" type="submit">Sign In</button>
+        <div class="mobile-login"><span>🇮🇳 +91</span><input name="phone" inputmode="numeric" maxlength="10" placeholder="Continue with mobile number" /><small class="field-error"></small></div>
+        <label class="email-fallback">Email<input name="email" type="email" placeholder="you@example.com" /><small class="field-error"></small></label>
+        <label class="email-fallback">Password<input name="password" type="password" placeholder="Minimum 6 characters" /><small class="field-error"></small></label>
+        <button class="btn btn-red btn-wide email-fallback" type="submit">Sign In</button>
       </form>
+      <p class="terms-note">By continuing, you agree to our<br><u>Terms & Conditions</u> and <u>Privacy Policy</u>.</p>
+    </section>
+  </div>
+
+  <div class="modal" id="accountModal" hidden>
+    <div class="modal-backdrop" data-close-account></div>
+    <section class="account-panel" role="dialog" aria-modal="true" aria-label="Account menu">
+      <button class="account-close" data-close-account aria-label="Close">×</button>
+      <h2>Hey!</h2>
+      <div class="account-promo"><span class="promo-icon">🎟️</span><p>Unlock special offers &<br>great benefits</p><button id="accountLoginButton">Login / Register</button></div>
+      <div class="account-list">
+        <button>♧ <span>Notifications</span><b>›</b></button><button class="muted-item">♧ <span>Your Orders<small>View all your bookings & purchases</small></span><b>♙</b></button><button>♡ <span>Your Wishlist</span><b>›</b></button><button class="muted-item">▣ <span>Stream Library<small>Rented & Purchased Movies</small></span><b>♙</b></button><button class="highlight-item">▣ <span>Play Credit Card<small>View your Play Credit Card details and offers</small></span><b>›</b></button><button>☏ <span>Help & Support<small>View commonly asked queries and Chat</small></span><b>›</b></button><button class="muted-item">⚙ <span>Accounts & Settings<small>Locations, Payments, Permissions & More</small></span><b>♙</b></button><button>🎁 <span>Rewards<small>View your rewards & unlock new ones</small></span><b>›</b></button><button>◎ <span>BookAChange</span><b>›</b></button>
+      </div>
     </section>
   </div>
 
