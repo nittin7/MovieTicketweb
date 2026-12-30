@@ -103,3 +103,156 @@ body {
   background: var(--accent);
   color: #17110B;
 }
+/* Black showtime booking area */
+.time-row button {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #444444;
+  border-radius: 6px;
+  padding: 9px 13px;
+  transition: 0.2s;
+}
+
+.time-row button:hover {
+  background: #E63946;
+  border-color: #E63946;
+  color: #ffffff;
+}
+
+/* UPI payment field */
+#paymentMethod {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+  background: #17110B;
+  color: #FFF3D6;
+  border: 1px solid #4A3825;
+}
+
+#upiBox input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+  background: #17110B;
+  color: #FFF3D6;
+  border: 1px solid #4A3825;
+}
+
+/* Cinema ticket design */
+.ticket {
+  position: relative;
+  overflow: hidden;
+  color: #202020;
+  background:
+    linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+  border-radius: 12px;
+  border: 4px solid #202020;
+  box-shadow: 0 12px 28px rgba(0,0,0,.3);
+}
+
+.ticket-top {
+  background: #202020;
+  color: #ffffff;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ticket-top .footer-brand {
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.ticket-top .footer-brand b {
+  color: #E63946;
+}
+
+.ticket-main {
+  padding: 22px;
+  background:
+    linear-gradient(135deg, transparent 45%, #e8e8e8 46%, transparent 48%);
+}
+
+.ticket-main h3 {
+  font-size: 30px;
+  text-transform: uppercase;
+  margin: 4px 0;
+  color: #17110B;
+}
+
+.ticket-main p {
+  color: #444444;
+  font-weight: 600;
+}
+
+.ticket-grid {
+  border-top: 2px dashed #777;
+  margin-top: 18px;
+  padding-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.ticket-grid small {
+  display: block;
+  color: #666;
+  font-size: 9px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.ticket-grid strong {
+  display: block;
+  margin-top: 4px;
+  color: #111;
+  font-size: 13px;
+}
+
+.ticket-bottom {
+  padding: 15px 20px;
+  border-top: 2px dashed #888;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f8f8;
+}
+
+.ticket-bottom strong {
+  display: block;
+  margin-top: 4px;
+}
+
+.barcode {
+  color: #111;
+  font-size: 22px;
+  letter-spacing: 2px;
+  font-family: monospace;
+}
+
+.ticket::after {
+  content: "CINEMA TICKET";
+  position: absolute;
+  right: 16px;
+  top: 78px;
+  transform: rotate(90deg);
+  color: rgba(0,0,0,.12);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  .ticket-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ticket-main h3 {
+    font-size: 23px;
+  }
+}

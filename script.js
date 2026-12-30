@@ -141,16 +141,141 @@ function validateField(input, rule, message){
 
 function makeId(){ const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return 'CB'+Array.from({length:6},()=>chars[Math.floor(Math.random()*chars.length)]).join(''); }
 
-function completeBooking(form){
-  const name=form.elements.name.value.trim(), email=form.elements.email.value.trim(), phone=form.elements.phone.value.trim(); const id=makeId();
-  const record={ id, movieId:state.selectedMovie.id, movie:state.selectedMovie.title, theatreId:state.selectedTheatre.id, theatre:state.selectedTheatre.name, city:state.selectedTheatre.city, date:state.selectedDate, time:state.selectedTime, seats:[...state.seats], name,email,phone,total:state.seats.length*state.selectedTheatre.price, createdAt:new Date().toISOString() };
-  const booked=storedBooked(); booked[bookingKey()]=[...new Set([...(booked[bookingKey()]||[]),...state.seats])]; localStorage.setItem('cinebook_booked',JSON.stringify(booked));
-  let bookings=[]; try{bookings=JSON.parse(localStorage.getItem('cinebook_bookings')||'[]')}catch{} bookings.push(record); localStorage.setItem('cinebook_bookings',JSON.stringify(bookings)); localStorage.setItem('cinebook_last',JSON.stringify(record));
-  renderTicket(record); setModal('summaryModal',false); setModal('ticketModal',true); form.reset();
+function completeBooking(form, payment = {}) {
+  const name = form.elements.name.value.trim();
+  const email = form.elements.email.value.trim();
+  const phone = form.elements.phone.value.trim();
+
+  const bookingId = makeId();
+
+  const record = {
+    id: bookingId,
+    movieId: state.selectedMovie.id,
+    movie: state.selectedMovie.title,
+    theatreId: state.selectedTheatre.id,
+    theatre: state.selectedTheatre.name,
+    city: state.selectedTheatre.city,
+    date: state.selectedDate,
+    time: state.selectedTime,
+    seats: [...state.seats],
+    name,
+    email,
+    phone,
+    paymentMethod: payment.paymentMethod || 'upi',
+    upiId: payment.upiId || '',
+    total: state.seats.length * state.selectedTheatre.price,
+    createdAt: new Date().toISOString()
+  };
+
+  const booked = storedBooked();
+
+  booked[bookingKey()] = [
+    ...new Set([
+      ...(booked[bookingKey()] || []),
+      ...state.seats
+    ])
+  ];
+
+  localStorage.setItem(
+    'cinebook_booked',
+    JSON.stringify(booked)
+  );
+
+  const bookings = JSON.parse(
+    localStorage.getItem('cinebook_bookings') || '[]'
+  );
+
+  bookings.push(record);
+
+  localStorage.setItem(
+    'cinebook_bookings',
+    JSON.stringify(bookings)
+  );
+
+  localStorage.setItem(
+    'cinebook_last',
+    JSON.stringify(record)
+  );
+
+  renderTicket(record);
+
+  setModal('summaryModal', false);
+  setModal('ticketModal', true);
+
+  form.reset();
 }
 
-function renderTicket(b){
-  const d=new Date(b.date+'T12:00:00'); $('#ticketCard').innerHTML=`<div class="ticket-top"><div class="footer-brand"><span>Cine</span><b>Book</b></div><strong>${b.id}</strong></div><div class="ticket-main"><div><small>MOVIE</small><h3>${escapeHtml(b.movie)}</h3><p>${escapeHtml(b.theatre)} • ${escapeHtml(b.city)}</p></div><div class="ticket-grid"><div><small>DATE</small><strong>${d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}</strong></div><div><small>TIME</small><strong>${escapeHtml(b.time)}</strong></div><div><small>SEATS</small><strong>${b.seats.join(', ')}</strong></div><div><small>PAID</small><strong>${money(b.total)}</strong></div></div></div><div class="ticket-cut"></div><div class="ticket-bottom"><div><small>BOOKED FOR</small><strong>${escapeHtml(b.name)}</strong></div><div class="barcode">|||| ||| || |||| | ||| ||||</div></div>`;
+function renderTicket(booking) {
+  const date = new Date(`${booking.date}T12:00:00`);
+
+  $('#ticketCard').innerHTML = `
+    <div class="ticket-top">
+      <div class="footer-brand">
+        <span>CINE</span><b>BOOK</b>
+      </div>
+      <strong>★ CINEMA TICKET ★</strong>
+    </div>
+
+    <div class="ticket-main">
+      <small>STANDARD MOVIE TICKET</small>
+
+      <h3>${escapeHtml(booking.movie)}</h3>
+
+      <p>
+        THEATRE: ${escapeHtml(booking.theatre)}
+        &nbsp; / &nbsp;
+        CITY: ${escapeHtml(booking.city)}
+      </p>
+
+      <div class="ticket-grid">
+        <div>
+          <small>DATE</small>
+          <strong>
+            ${date.toLocaleDateString('en-IN', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric'
+            })}
+          </strong>
+        </div>
+
+        <div>
+          <small>TIME</small>
+          <strong>${escapeHtml(booking.time)}</strong>
+        </div>
+
+        <div>
+          <small>SEATS</small>
+          <strong>${booking.seats.join(', ')}</strong>
+        </div>
+
+        <div>
+          <small>PRICE PAID</small>
+          <strong>₹${Number(booking.total).toLocaleString('en-IN')}</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticket-bottom">
+      <div>
+        <small>BOOKING ID</small>
+        <strong>${escapeHtml(booking.id)}</strong>
+      </div>
+
+      <div>
+        <small>PAYMENT</small>
+        <strong>
+          ${booking.paymentMethod === 'upi'
+            ? `UPI: ${escapeHtml(booking.upiId)}`
+            : escapeHtml(booking.paymentMethod)}
+        </strong>
+      </div>
+
+      <div class="barcode">
+        ||| || |||| | ||| ||||
+      </div>
+    </div>
+  `;
 }
 
 function initFilters(){
@@ -177,7 +302,52 @@ function wireEvents(){
   $('#modalTheatres').addEventListener('click',e=>{const b=e.target.closest('[data-show-theatre]');if(b)openSeats(b.dataset.showTheatre,b.dataset.showTime)});
   $('#seatMap').addEventListener('click',e=>{const b=e.target.closest('[data-seat]');if(!b||b.disabled)return;const s=b.dataset.seat;if(state.seats.includes(s))state.seats=state.seats.filter(x=>x!==s);else if(state.seats.length<8)state.seats.push(s);else return showToast('You can select up to 8 seats');renderSeats()});
   $('#seatProceed').addEventListener('click',openSummary);
-  $('#checkoutForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const ok1=validateField(f.elements.name,v=>v.length>=3,'Enter at least 3 characters');const ok2=validateField(f.elements.email,v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),'Enter a valid email address');const ok3=validateField(f.elements.phone,v=>/^[6-9]\d{9}$/.test(v),'Enter a valid 10-digit Indian mobile number');if(ok1&&ok2&&ok3)completeBooking(f)});
+  $('#checkoutForm').addEventListener('submit', e => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const name = form.elements.name.value.trim();
+  const email = form.elements.email.value.trim();
+  const phone = form.elements.phone.value.trim();
+  const upiId = form.elements.upiId.value.trim();
+  const paymentMethod = form.elements.paymentMethod.value;
+
+  const validName = validateField(
+    form.elements.name,
+    value => value.length >= 3,
+    'Enter at least 3 characters'
+  );
+
+  const validEmail = validateField(
+    form.elements.email,
+    value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+    'Enter a valid email address'
+  );
+
+  const validPhone = validateField(
+    form.elements.phone,
+    value => /^[6-9]\d{9}$/.test(value),
+    'Enter a valid Indian mobile number'
+  );
+
+  const validUpi = validateField(
+    form.elements.upiId,
+    value => /^[\w.-]+@[\w.-]+$/.test(value),
+    'Enter a valid UPI ID'
+  );
+
+  if (
+    validName &&
+    validEmail &&
+    validPhone &&
+    validUpi
+  ) {
+    completeBooking(form, {
+      paymentMethod,
+      upiId
+    });
+  }
+});
   $('#signInBtn').addEventListener('click',()=>localStorage.getItem('cinebook_user')?setModal('accountModal',true):setModal('loginModal',true));
   $('#accountLoginButton').addEventListener('click',()=>{setModal('accountModal',false);setModal('loginModal',true)});
   $('#loginForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const ok=validateField(f.elements.phone,v=>/^[6-9]\d{9}$/.test(v),'Enter a valid 10-digit mobile number');if(ok){localStorage.setItem('cinebook_user',f.elements.phone.value.trim());$('#signInBtn').textContent='Account';setModal('loginModal',false);showToast('Welcome to CineBook');f.reset()}});
@@ -221,4 +391,6 @@ function toggleTheme() {
   applyTheme();
 }
 
-document.addEventListener('DOMContentLoaded',init);
+document
+  .getElementById("themeToggle")
+  .addEventListener("click", toggleTheme);

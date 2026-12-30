@@ -134,11 +134,44 @@
       <button class="modal-close" data-close-summary aria-label="Close">×</button>
       <div class="summary-info"><span class="section-kicker">Almost there</span><h2 id="summaryTitle">Booking summary</h2><div id="bookingSummary"></div></div>
       <form id="checkoutForm" novalidate>
-        <label>Full name<input name="name" type="text" placeholder="Your name" autocomplete="name" /><small class="field-error"></small></label>
-        <label>Email<input name="email" type="email" placeholder="you@example.com" autocomplete="email" /><small class="field-error"></small></label>
-        <label>Mobile number<input name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit Indian mobile" autocomplete="tel" /><small class="field-error"></small></label>
-        <button class="btn btn-red btn-wide" type="submit">Confirm & Pay</button>
-        <p class="microcopy">Demo checkout only — no real payment is processed.</p>
+        <label>
+            Full name
+            <input name="name" type="text" placeholder="Your name">
+            <small class="field-error"></small>
+        </label>
+
+        <label>
+            Email
+            <input name="email" type="email" placeholder="you@example.com">
+            <small class="field-error"></small>
+        </label>
+
+        <label>
+            Mobile number
+            <input name="phone" type="tel" maxlength="10"
+            placeholder="10-digit Indian mobile number">
+            <small class="field-error"></small>
+        </label>
+
+        <label>
+            Payment method
+            <select name="paymentMethod" id="paymentMethod">
+              <option value="upi">UPI</option>
+              <option value="card">Debit / Credit Card</option>
+              <option value="wallet">Wallet</option>
+            </select>
+        </label>
+
+        <label id="upiBox">
+          UPI ID
+          <input name="upiId" type="text"
+                placeholder="example@upi">
+          <small class="field-error"></small>
+        </label>
+
+        <button class="btn btn-red btn-wide" type="submit">
+          Pay with UPI & Confirm Ticket
+        </button>
       </form>
     </section>
   </div>
