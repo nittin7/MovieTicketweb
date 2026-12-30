@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CineBook - a polished frontend-only movie ticket booking experience." />
+  <title>CineBook — Movie Ticket Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#home" aria-label="CineBook home"><span>Cine</span><b>Book</b></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#movies">Movies</a>
+      <a href="#theatres">Theatres</a>
+      <a href="#offers">Offers</a>
+    </nav>
+
+    <div class="nav-actions" id="navActions">
+      <div class="search-wrap">
+        <button class="icon-btn" id="searchToggle" aria-label="Search movies">⌕</button>
+        <input id="navSearch" type="search" placeholder="Search movies..." autocomplete="off" />
+      </div>
+
+      <div class="city-wrap">
+        <button class="city-pill" id="cityButton" type="button"><span>⌖</span><span id="cityLabel">Coimbatore</span><span>⌄</span></button>
+        <div class="city-menu" id="cityMenu" hidden>
+          <input id="cityFilter" type="text" placeholder="Search city" autocomplete="off" />
+          <div class="city-list" id="cityList"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-red btn-small" id="signInBtn">Sign In</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">Now Showing</span>
+        <h1 id="heroTitle">Veera Nayagan</h1>
+        <p class="hero-meta" id="heroMeta">U/A • 2h 30m • Action, Drama • Tamil</p>
+        <p class="hero-description" id="heroDescription">A fearless young man returns home when an old promise puts his family and an entire city in danger. One night changes everything.</p>
+        <div class="hero-actions">
+          <button class="btn btn-red" id="heroBook">Book Tickets</button>
+          <button class="btn btn-outline" id="heroTrailer">▶ Watch Trailer</button>
+          <span class="rating" id="heroRating">★ 8.5/10</span>
+        </div>
+      </div>
+      <div class="hero-dots" id="heroDots" aria-label="Featured movies"></div>
+    </section>
+
+    <section class="section-shell content-section" id="movies">
+      <div class="section-heading">
+        <div><span class="section-kicker">Handpicked for you</span><h2>Now Showing</h2></div>
+        <div class="filters">
+          <input id="movieSearch" type="search" placeholder="Search title, genre..." />
+          <select id="genreFilter" aria-label="Filter by genre"><option value="all">All genres</option></select>
+        </div>
+      </div>
+      <div class="movie-grid" id="movieGrid"></div>
+      <div class="empty-state" id="movieEmpty" hidden>No movies match your search.</div>
+    </section>
+
+    <section class="section-shell content-section" id="theatres">
+      <div class="section-heading">
+        <div><span class="section-kicker">Near you</span><h2>Theatres in <span id="theatreCity">Coimbatore</span></h2></div>
+        <button class="btn btn-ghost" id="changeCityBtn">Change city</button>
+      </div>
+      <p class="subtle" id="theatreNote"></p>
+      <div class="theatre-grid" id="theatreGrid"></div>
+    </section>
+
+    <section class="section-shell content-section" id="offers">
+      <div class="section-heading"><div><span class="section-kicker">More movies, less spend</span><h2>Offers for movie night</h2></div></div>
+      <div class="offer-grid" id="offerGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><span>Cine</span><b>Book</b></div>
+    <p>Your movie night, booked in a few clicks.</p>
+    <p class="subtle">Frontend demo • Data is stored only in your browser</p>
+  </footer>
+
+  <div class="modal" id="movieModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card movie-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalMovieTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <div class="movie-modal-poster" id="modalPoster"></div>
+      <div>
+        <span class="eyebrow">Movie details</span>
+        <h2 id="modalMovieTitle"></h2>
+        <p class="hero-meta" id="modalMovieMeta"></p>
+        <p class="subtle" id="modalMovieDescription"></p>
+        <div class="date-strip" id="dateStrip"></div>
+        <div id="modalTheatres"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="seatModal" hidden>
+    <div class="modal-backdrop" data-close-seat></div>
+    <section class="modal-card seat-modal-card" role="dialog" aria-modal="true" aria-labelledby="seatTitle">
+      <button class="modal-close" data-close-seat aria-label="Close">×</button>
+      <div class="seat-head">
+        <div><span class="section-kicker">Choose your seats</span><h2 id="seatTitle">Seat selection</h2><p class="subtle" id="seatMeta"></p></div>
+        <div class="seat-total"><small>Total</small><strong id="seatTotal">₹0</strong></div>
+      </div>
+      <div class="screen">SCREEN</div>
+      <div class="seat-map" id="seatMap"></div>
+      <div class="seat-legend"><span><i class="seat-dot available"></i>Available</span><span><i class="seat-dot selected"></i>Selected</span><span><i class="seat-dot booked"></i>Booked</span></div>
+      <div class="selection-bar"><div><small>Selected</small><strong id="selectedSeatText">None</strong></div><button class="btn btn-red" id="seatProceed" disabled>Continue</button></div>
+    </section>
+  </div>
+
+  <div class="modal" id="summaryModal" hidden>
+    <div class="modal-backdrop" data-close-summary></div>
+    <section class="modal-card summary-card" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+      <button class="modal-close" data-close-summary aria-label="Close">×</button>
+      <div class="summary-info"><span class="section-kicker">Almost there</span><h2 id="summaryTitle">Booking summary</h2><div id="bookingSummary"></div></div>
+      <form id="checkoutForm" novalidate>
+        <label>Full name<input name="name" type="text" placeholder="Your name" autocomplete="name" /><small class="field-error"></small></label>
+        <label>Email<input name="email" type="email" placeholder="you@example.com" autocomplete="email" /><small class="field-error"></small></label>
+        <label>Mobile number<input name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit Indian mobile" autocomplete="tel" /><small class="field-error"></small></label>
+        <button class="btn btn-red btn-wide" type="submit">Confirm & Pay</button>
+        <p class="microcopy">Demo checkout only — no real payment is processed.</p>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal" id="ticketModal" hidden>
+    <div class="modal-backdrop" data-close-ticket></div>
+    <section class="modal-card ticket-shell" role="dialog" aria-modal="true" aria-labelledby="ticketTitle">
+      <button class="modal-close no-print" data-close-ticket aria-label="Close">×</button>
+      <div class="success-icon">✓</div>
+      <p class="section-kicker">Booking confirmed</p>
+      <h2 id="ticketTitle">Your ticket is ready</h2>
+      <article class="ticket" id="ticketCard"></article>
+      <div class="ticket-actions no-print"><button class="btn btn-red" id="printTicket">Print Ticket</button><button class="btn btn-ghost" id="backHome">Back to Home</button></div>
+    </section>
+  </div>
+
+  <div class="modal" id="loginModal" hidden>
+    <div class="modal-backdrop" data-close-login></div>
+    <section class="modal-card auth-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="modal-close" data-close-login aria-label="Close">×</button>
+      <span class="section-kicker">Welcome back</span><h2 id="loginTitle">Sign in to CineBook</h2>
+      <form id="loginForm" novalidate>
+        <label>Email<input name="email" type="email" placeholder="you@example.com" /><small class="field-error"></small></label>
+        <label>Password<input name="password" type="password" placeholder="Minimum 6 characters" /><small class="field-error"></small></label>
+        <button class="btn btn-red btn-wide" type="submit">Sign In</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="trailer-panel" id="trailerPanel" hidden>
+    <button id="closeTrailer" aria-label="Close trailer">×</button>
+    <div class="fake-player"><span>▶</span><p id="trailerText">Trailer preview</p><small>This demo intentionally uses no external video player.</small></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
