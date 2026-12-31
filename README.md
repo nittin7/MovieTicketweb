@@ -1,62 +1,100 @@
-CineBook
-CineBook is a frontend-only movie ticket booking website built with plain HTML, CSS and JavaScript.
-Current design
-- White and sky-blue responsive interface
-- Home, Movies, Theatres and Offers sections
-- Search, city selection and light/dark theme controls
-- Fictional movie cards with original gradient artwork
-- Automatic featured movie slider
-- Interactive theatre showtimes and seat map
-- Live seat count and ticket total
-- Customer validation, booking confirmation and printable ticket
-- Offer-code copy buttons
-Sign-in experience
-The Sign In button opens a Get Started panel with demo options inspired by the supplied reference design:
-- Continue with Google
-- Continue with Email
-- Continue with Apple
-- Indian mobile number login with +91
-- Terms and Privacy Policy text
-After a demo login, the button changes to Account. The account menu contains Notifications, Your Orders, Your Wishlist, Stream Library, Play Credit Card, Help & Support, Accounts & Settings, Rewards and BookAChange.
-Folder structure
+CineBook — Movie Ticket Booking
+CineBook is a frontend-only movie ticket booking website built with plain HTML, CSS and JavaScript. It is designed for a simple local browser experience and does not require a backend, database, framework or build tool.
+Files
 MovieTicket/
 ├── index.html
 ├── style.css
 ├── script.js
 └── README.md
+Current design
+- Dark cinematic coffee-brown interface
+- Cream text for readable content
+- Red booking buttons and ticket actions
+- Gold ratings, coupon highlights and certificate badges
+- Teal secondary accents and showtime interactions
+- Responsive layout for desktop, tablet and mobile
+- CSS-generated fictional movie artwork
+- Clear U/A certificate labels
+Main features
+- Featured movie hero banner with automatic slider
+- Now Showing movie cards
+- Movie search and genre filtering
+- City selection with theatre filtering
+- Theatre cards with area, facilities, price and showtimes
+- Interactive movie details modal
+- Date and showtime selection
+- A-H seat map with available, selected and booked seats
+- Maximum eight seats per booking
+- Live ticket count and price calculation
+- Coupon or token billing support
+- UPI payment ID field
+- Demo card and wallet payment options
+- Upcoming Movies section
+- Remind Me buttons for upcoming movies
+- Booking form validation
+- Cinema-style printable ticket
+- Booking ID generation
+- Offer-code copy buttons
+- Demo sign-in and account menu
+- Light/dark theme preference using localStorage
+Coupon codes
+The demo billing supports these sample coupon tokens:
+Code	Benefit
+CINE50	₹50 off for bookings of ₹300 or more
+WEEKDAY20	20% discount
+STUDENT15	15% discount
+PAIR99	Special price for bookings of two or more seats
+These are demonstration coupons only.
+UPI payment
+The checkout includes a UPI ID field such as:
+yourname@upi
+The UPI payment is simulated locally. No real money is transferred and no real payment gateway is connected.
 How to run
-1. Keep all files in the same MovieTicket folder.
+1. Keep all four files in the same folder.
 2. Double-click index.html.
 3. Open it in Chrome, Edge or Firefox.
-No Node.js, npm, XAMPP, Live Server or backend is required.
-How to update the code
-Change colours
-Open style.css and edit the white-and-sky-blue colour section near the bottom:
+No Node.js, npm, XAMPP or Live Server is required.
+How to change the design
+Open style.css and edit the main colour variables:
 :root {
-  --bg: #f5fbff;
-  --pink: #0b9ed0;
-  --red: #078dcc;
-  --text: #183142;
+  --bg: #17110B;
+  --surface: #241A10;
+  --text: #FFF3D6;
+  --primary: #E63946;
+  --accent: #F4B942;
+  --pop: #2A9D8F;
 }
-Save the file and refresh the browser.
-Change movies
-Open script.js and edit the movies array near the top:
-title: 'Veera Nayagan',
-genres: ['Action', 'Drama'],
-lang: 'Tamil',
-rating: 8.5,
-c1: '#30121d',
-c2: '#0f5e61'
-c1 and c2 control the poster gradient colours.
-Change theatres and offers
-Edit the theatres array to change theatre names, cities, prices and showtimes. Edit the offers array to add or change coupon codes.
-Browser storage
-CineBook stores demo data in localStorage: cinebook_city, cinebook_theme, cinebook_user, cinebook_booked, cinebook_bookings and cinebook_last.
+The variables control the background, panels, text, buttons, highlights and teal accents across the site.
+How to change movie data
+Open script.js and edit the movies array:
+{
+  id: 'new-movie',
+  title: 'My New Movie',
+  cert: 'U/A',
+  dur: '2h 10m',
+  genres: ['Action', 'Drama'],
+  lang: 'Tamil',
+  rating: 8.5,
+  c1: '#30121d',
+  c2: '#0f5e61',
+  desc: 'Short movie description.'
+}
+The c1 and c2 values control the fictional poster gradient.
 
-To reset the demo, open DevTools → Application/Storage → Local Storage and clear the CineBook values.
+Upcoming movies can be changed in the upcomingMovies array. Theatres and showtimes can be changed in the theatres array.
+Browser storage
+CineBook stores demo data in the current browser using localStorage:
+- cinebook_city
+- cinebook_theme
+- cinebook_user
+- cinebook_booked
+- cinebook_bookings
+- cinebook_last
+- cinebook_reminders
+To reset the demo, open browser DevTools → Application/Storage → Local Storage and clear the CineBook entries.
 Important limitation
-Google, Apple, email, mobile login and payment flows are simulated frontend actions. No real authentication, payment or server-side booking is performed.
-Git commands
-git add index.html style.css script.js README.md
-git commit -m "Update CineBook white sky-blue user interface"
-git push origin main
+This is a frontend demonstration. Login, Google/Apple buttons, UPI, card payment, wallet payment and booking availability are simulated. A production application would require a secure backend, authentication service, payment gateway and live theatre database.
+Git update commands
+git add README.md
+git commit -m "Update CineBook documentation"
+git push
