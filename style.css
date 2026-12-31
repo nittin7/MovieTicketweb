@@ -325,3 +325,27 @@ body {
 .nav-links a:hover {
   color: #E63946 !important;
 }
+/* Search text visibility */
+#navSearch {
+  color: #000000 !important;
+  background: #ffffff;
+  caret-color: #000000;
+}
+
+#navSearch::placeholder {
+  color: #777777;
+  opacity: 1;
+}
+
+#navSearch:focus {
+  color: #000000 !important;
+  outline: none;
+}
+.search-wrap.open {
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+.search-wrap.open #navSearch {
+  color: #000000 !important;
+}
