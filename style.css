@@ -299,3 +299,29 @@ body {
   box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
   margin-bottom: auto;
 }
+
+/* CineBook logo colors */
+.brand b,
+.footer-brand b {
+  color: #E63946 !important;
+}
+
+/* Navigation active item */
+.nav-links a.active {
+  color: #E63946 !important;
+}
+
+/* Red active dot under Home, Movies, Theatres and Offers */
+.nav-links a.active::after {
+  background: #E63946 !important;
+}
+
+/* Red hero slider dot */
+.hero-dots button.active {
+  background: #E63946 !important;
+}
+
+/* Navigation hover color */
+.nav-links a:hover {
+  color: #E63946 !important;
+}

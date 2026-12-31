@@ -284,7 +284,19 @@ function initFilters(){
 function wireEvents(){
   $('#themeToggle').addEventListener('click',toggleTheme);
   $('#menuBtn').addEventListener('click',()=>{const open=$('#navLinks').classList.toggle('open');$('#navActions').classList.toggle('open',open);$('#menuBtn').setAttribute('aria-expanded',open)});
-  $$('.nav-links a').forEach(a=>a.addEventListener('click',()=>{$('#navLinks').classList.remove('open');$('#navActions').classList.remove('open')}));
+  $$('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    $$('.nav-links a').forEach(item => {
+      item.classList.remove('active');
+    });
+
+    link.classList.add('active');
+
+    $('#navLinks').classList.remove('open');
+    $('#navActions').classList.remove('open');
+  });
+  });
+  
   $('#searchToggle').addEventListener('click',()=>{ $('.search-wrap').classList.toggle('open'); if($('.search-wrap').classList.contains('open')) $('#navSearch').focus(); });
   $('#navSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){refs.movieSearch.value=e.target.value; renderMovies(); location.hash='movies';}});
   refs.cityButton.addEventListener('click',e=>{e.stopPropagation();refs.cityMenu.hidden=!refs.cityMenu.hidden;if(!refs.cityMenu.hidden){refs.cityFilter.value='';renderCities();refs.cityFilter.focus();}});
