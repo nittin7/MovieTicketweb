@@ -356,11 +356,20 @@ function wireEvents(){
   document.addEventListener('click',e=>{if(e.target.matches('[data-close-modal]'))setModal('movieModal',false);if(e.target.matches('[data-close-seat]'))setModal('seatModal',false);if(e.target.matches('[data-close-summary]'))setModal('summaryModal',false);if(e.target.matches('[data-close-ticket]'))setModal('ticketModal',false);if(e.target.matches('[data-close-login]'))setModal('loginModal',false);if(e.target.matches('[data-close-account]'))setModal('accountModal',false)});
   window.addEventListener('scroll',()=>$('#topbar').classList.toggle('scrolled',window.scrollY>18));
 }
-function init(){
-  refs.cityLabel.textContent=getCity(); if(localStorage.getItem('cinebook_user')) $('#signInBtn').textContent='Account';
-  initFilters(); renderCities(); renderHero(); renderMovies(); renderTheatres(); renderOffers(); applyTheme(); wireEvents();
-  setInterval(()=>{ if(!document.hidden && $('#movieModal').hidden && $('#seatModal').hidden){state.heroIndex=(state.heroIndex+1)%4;renderHero()} },7000);
+function init() {
+  refs.cityLabel.textContent = getCity();
+
+  initFilters();
+  renderCities();
+  renderHero();
+  renderMovies();
+  renderTheatres();
+  renderOffers();
+  applyTheme();
+  wireEvents();
 }
+
+document.addEventListener("DOMContentLoaded", init);
 
 function applyTheme() {
   const theme = localStorage.getItem("cinebook_theme") || "dark";
