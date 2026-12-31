@@ -7,6 +7,45 @@ const movies = [
   { id:'kaveri', title:'Kaveri Days', cert:'U', dur:'2h 02m', genres:['Family','Comedy'], lang:'Tamil', rating:8.1, c1:'#4e2a19', c2:'#6b5d24', desc:'Three generations under one roof turn a family wedding into a warm, chaotic and unforgettable week.' }
 ];
 
+const upcomingMovies = [
+  {
+    id: 'shadow-city',
+    title: 'Shadow City',
+    genre: 'Action Thriller',
+    lang: 'Tamil',
+    release: 'Coming 15 January',
+    c1: '#24111A',
+    c2: '#B32636'
+  },
+  {
+    id: 'starbound',
+    title: 'Starbound',
+    genre: 'Sci-Fi Adventure',
+    lang: 'English',
+    release: 'Coming 28 January',
+    c1: '#101B3A',
+    c2: '#2A9D8F'
+  },
+  {
+    id: 'golden-river',
+    title: 'Golden River',
+    genre: 'Family Drama',
+    lang: 'Tamil',
+    release: 'Coming 5 February',
+    c1: '#5A3215',
+    c2: '#F4B942'
+  },
+  {
+    id: 'the-last-door',
+    title: 'The Last Door',
+    genre: 'Mystery Horror',
+    lang: 'Malayalam',
+    release: 'Coming 18 February',
+    c1: '#171717',
+    c2: '#55315F'
+  }
+];
+
 const theatres = [
   { id:'broadway', name:'Broadway Cinemas', city:'Coimbatore', area:'Peelamedu', price:220, times:['10:20 AM','1:45 PM','6:20 PM','10:05 PM'], info:'Dolby Atmos • Parking • Food court' },
   { id:'inox-prozone', name:'INOX Prozone', city:'Coimbatore', area:'Sivanandapuram', price:190, times:['11:10 AM','2:30 PM','6:45 PM','9:50 PM'], info:'Recliners • Snacks • Wheelchair access' },
@@ -26,9 +65,18 @@ const offers = [
 const cities = ['Coimbatore','Chennai','Madurai','Tiruchirappalli','Salem','Tiruppur','Erode','Vellore','Bengaluru','Kochi','Hyderabad'];
 const $ = (sel, root=document) => root.querySelector(sel);
 const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
-const state = { heroIndex:0, selectedMovie:null, selectedDate:null, selectedTheatre:null, selectedTime:null, seats:[] };
+const state = {
+  heroIndex: 0,
+  selectedMovie: null,
+  selectedDate: null,
+  selectedTheatre: null,
+  selectedTime: null,
+  seats: [],
+  couponCode: '',
+  discount: 0
+};
 const refs = {
-  cityButton:$('#cityButton'), cityMenu:$('#cityMenu'), cityFilter:$('#cityFilter'), cityList:$('#cityList'), cityLabel:$('#cityLabel'),
+  upcomingGrid: $('#upcomingGrid'),cityButton:$('#cityButton'), cityMenu:$('#cityMenu'), cityFilter:$('#cityFilter'), cityList:$('#cityList'), cityLabel:$('#cityLabel'),
   movieGrid:$('#movieGrid'), movieSearch:$('#movieSearch'), genreFilter:$('#genreFilter'), movieEmpty:$('#movieEmpty'),
   theatreGrid:$('#theatreGrid'), theatreCity:$('#theatreCity'), theatreNote:$('#theatreNote'), offerGrid:$('#offerGrid'), toast:$('#toast')
 };
@@ -133,6 +181,8 @@ function openSummary(){
   const d=new Date(state.selectedDate+'T12:00:00');
   $('#bookingSummary').innerHTML=`<div class="summary-poster" style="--c1:${state.selectedMovie.c1};--c2:${state.selectedMovie.c2}">${state.selectedMovie.title}</div><dl><div><dt>Movie</dt><dd>${state.selectedMovie.title}</dd></div><div><dt>Theatre</dt><dd>${state.selectedTheatre.name}</dd></div><div><dt>Date & time</dt><dd>${d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})} • ${state.selectedTime}</dd></div><div><dt>Seats</dt><dd>${state.seats.join(', ')}</dd></div><div><dt>Amount</dt><dd>${money(state.seats.length*state.selectedTheatre.price)}</dd></div></dl>`;
   setModal('seatModal',false); setModal('summaryModal',true);
+  state.couponCode = '';
+  state.discount = 0;
 }
 
 function validateField(input, rule, message){
@@ -163,8 +213,9 @@ function completeBooking(form, payment = {}) {
     phone,
     paymentMethod: payment.paymentMethod || 'upi',
     upiId: payment.upiId || '',
-    total: state.seats.length * state.selectedTheatre.price,
-    createdAt: new Date().toISOString()
+    total: getFinalTotal(),
+    couponCode: state.couponCode,
+    discount: state.discount,
   };
 
   const booked = storedBooked();
@@ -296,6 +347,30 @@ function wireEvents(){
     $('#navActions').classList.remove('open');
   });
   });
+
+  $('#applyCoupon').addEventListener('click', applyCoupon);
+
+refs.upcomingGrid.addEventListener('click', event => {
+  const button = event.target.closest('[data-reminder]');
+
+  if (!button) return;
+
+  const movieId = button.dataset.reminder;
+  const reminders = JSON.parse(
+    localStorage.getItem('cinebook_reminders') || '[]'
+  );
+
+  if (!reminders.includes(movieId)) {
+    reminders.push(movieId);
+    localStorage.setItem(
+      'cinebook_reminders',
+      JSON.stringify(reminders)
+    );
+
+    button.textContent = '✓ Reminder saved';
+    showToast('Reminder saved successfully');
+  }
+});
   
   $('#searchToggle').addEventListener('click',()=>{ $('.search-wrap').classList.toggle('open'); if($('.search-wrap').classList.contains('open')) $('#navSearch').focus(); });
   $('#navSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){refs.movieSearch.value=e.target.value; renderMovies(); location.hash='movies';}});
@@ -372,6 +447,7 @@ function init() {
   refs.cityLabel.textContent = getCity();
 
   initFilters();
+  renderUpcoming();
   renderCities();
   renderHero();
   renderMovies();
@@ -415,3 +491,87 @@ function toggleTheme() {
 document
   .getElementById("themeToggle")
   .addEventListener("click", toggleTheme);
+
+  function renderUpcoming() {
+  refs.upcomingGrid.innerHTML = upcomingMovies.map(movie => `
+    <article class="upcoming-card">
+      <div
+        class="upcoming-poster"
+        style="--c1:${movie.c1}; --c2:${movie.c2};">
+        <span>COMING SOON</span>
+        <h3>${movie.title}</h3>
+      </div>
+
+      <div class="upcoming-content">
+        <h3>${movie.title}</h3>
+        <p>${movie.genre} • ${movie.lang}</p>
+        <small>${movie.release}</small>
+
+        <button
+          class="reminder-btn"
+          data-reminder="${movie.id}">
+          🔔 Remind me
+        </button>
+      </div>
+    </article>
+  `).join('');
+}
+
+function getSubtotal() {
+  return state.seats.length * state.selectedTheatre.price;
+}
+
+function getFinalTotal() {
+  return Math.max(0, getSubtotal() - state.discount);
+}
+
+function applyCoupon() {
+  const input = $('#couponCode');
+  const result = $('#couponResult');
+  const code = input.value.trim().toUpperCase();
+  const subtotal = getSubtotal();
+
+  state.couponCode = '';
+  state.discount = 0;
+
+  if (!code) {
+    result.textContent = 'Enter a coupon code.';
+    result.className = 'coupon-result error';
+    return;
+  }
+
+  if (code === 'CINE50') {
+    if (subtotal < 300) {
+      result.textContent = 'CINE50 requires a minimum booking of ₹300.';
+      result.className = 'coupon-result error';
+      return;
+    }
+
+    state.discount = 50;
+  } else if (code === 'WEEKDAY20') {
+    state.discount = Math.round(subtotal * 0.20);
+  } else if (code === 'STUDENT15') {
+    state.discount = Math.round(subtotal * 0.15);
+  } else if (code === 'PAIR99') {
+    if (state.seats.length < 2) {
+      result.textContent = 'PAIR99 requires at least 2 seats.';
+      result.className = 'coupon-result error';
+      return;
+    }
+
+    state.discount = Math.max(0, subtotal - 99);
+  } else {
+    result.textContent = 'Invalid coupon or token.';
+    result.className = 'coupon-result error';
+    return;
+  }
+
+  state.couponCode = code;
+
+  result.textContent =
+    `${code} applied. You saved ${money(state.discount)}.`;
+
+  result.className = 'coupon-result success';
+
+  $('#summaryTotal').textContent = money(getFinalTotal());
+}

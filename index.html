@@ -57,6 +57,17 @@
       <div class="hero-dots" id="heroDots" aria-label="Featured movies"></div>
     </section>
 
+    <section class="section-shell content-section" id="upcoming">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Coming soon</span>
+          <h2>Upcoming Movies</h2>
+        </div>
+      </div>
+
+      <div class="upcoming-grid" id="upcomingGrid"></div>
+    </section>
+
     <section class="section-shell content-section" id="movies">
       <div class="section-heading">
         <div><span class="section-kicker">Handpicked for you</span><h2>Now Showing</h2></div>
@@ -145,6 +156,35 @@
                 placeholder="10-digit Indian mobile number">
           <small class="field-error"></small>
         </label>
+        <div class="coupon-box">
+            <label for="couponCode">Have a coupon or token?</label>
+
+          <div class="coupon-row">
+            <input
+              id="couponCode"
+              name="couponCode"
+              type="text"
+              placeholder="Enter coupon code"
+            />
+
+            <button type="button" class="btn btn-ghost" id="applyCoupon">
+              Apply
+            </button>
+          </div>
+
+          <small id="couponResult" class="coupon-result"></small>
+        </div>
+
+        <div class="billing-total">
+          <span>Final amount</span>
+          <strong id="summaryTotal">₹0</strong>
+        </div>
+        <div class="billing-total">
+          <span>Final amount</span>
+          <strong id="summaryTotal">
+            ${money(getFinalTotal())}
+          </strong>
+        </div>
 
         <label>
           Payment method
