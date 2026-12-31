@@ -177,12 +177,57 @@ function renderSeats(){
   $('#seatMap').innerHTML='ABCDEFGH'.split('').map(row=>`<div class="seat-row"><span>${row}</span>${Array.from({length:10},(_,i)=>{const s=`${row}${i+1}`;return `${i===5?'<i class="aisle"></i>':''}<button class="seat ${booked.has(s)?'booked':''} ${state.seats.includes(s)?'selected':''}" data-seat="${s}" ${booked.has(s)?'disabled':''}>${i+1}</button>`}).join('')}<span>${row}</span></div>`).join('');
   $('#selectedSeatText').textContent=state.seats.length?state.seats.join(', '):'None'; $('#seatTotal').textContent=money(state.seats.length*state.selectedTheatre.price); $('#seatProceed').disabled=!state.seats.length;
 }
-function openSummary(){
-  const d=new Date(state.selectedDate+'T12:00:00');
-  $('#bookingSummary').innerHTML=`<div class="summary-poster" style="--c1:${state.selectedMovie.c1};--c2:${state.selectedMovie.c2}">${state.selectedMovie.title}</div><dl><div><dt>Movie</dt><dd>${state.selectedMovie.title}</dd></div><div><dt>Theatre</dt><dd>${state.selectedTheatre.name}</dd></div><div><dt>Date & time</dt><dd>${d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})} • ${state.selectedTime}</dd></div><div><dt>Seats</dt><dd>${state.seats.join(', ')}</dd></div><div><dt>Amount</dt><dd>${money(state.seats.length*state.selectedTheatre.price)}</dd></div></dl>`;
-  setModal('seatModal',false); setModal('summaryModal',true);
-  state.couponCode = '';
+function openSummary() {
+  state.couponCode = "";
   state.discount = 0;
+
+  const date = new Date(`${state.selectedDate}T12:00:00`);
+
+  $("#bookingSummary").innerHTML = `
+    <div
+      class="summary-poster"
+      style="
+        --c1: ${state.selectedMovie.c1};
+        --c2: ${state.selectedMovie.c2};
+      "
+    >
+      ${state.selectedMovie.title}
+    </div>
+
+    <dl>
+      <div>
+        <dt>Movie</dt>
+        <dd>${state.selectedMovie.title}</dd>
+      </div>
+
+      <div>
+        <dt>Theatre</dt>
+        <dd>${state.selectedTheatre.name}</dd>
+      </div>
+
+      <div>
+        <dt>Date and time</dt>
+        <dd>
+          ${date.toLocaleDateString("en-IN")}
+          • ${state.selectedTime}
+        </dd>
+      </div>
+
+      <div>
+        <dt>Seats</dt>
+        <dd>${state.seats.join(", ")}</dd>
+      </div>
+    </dl>
+  `;
+
+  const totalElement = document.getElementById("summaryTotal");
+
+  if (totalElement) {
+    totalElement.textContent = money(getFinalTotal());
+  }
+
+  setModal("seatModal", false);
+  setModal("summaryModal", true);
 }
 
 function validateField(input, rule, message){
