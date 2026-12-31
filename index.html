@@ -16,13 +16,6 @@
     <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
 
     <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-      <button
-        id="themeToggle"
-        class="theme-toggle"
-        type="button"
-        aria-label="Change theme">
-        🎨 Theme
-      </button>
       <a class="active" href="#home">Home</a>
       <a href="#movies">Movies</a>
       <a href="#theatres">Theatres</a>
@@ -135,31 +128,31 @@
       <div class="summary-info"><span class="section-kicker">Almost there</span><h2 id="summaryTitle">Booking summary</h2><div id="bookingSummary"></div></div>
       <form id="checkoutForm" novalidate>
         <label>
-            Full name
-            <input name="name" type="text" placeholder="Your name">
-            <small class="field-error"></small>
+          Full name
+          <input name="name" type="text" placeholder="Your name">
+          <small class="field-error"></small>
         </label>
 
         <label>
-            Email
-            <input name="email" type="email" placeholder="you@example.com">
-            <small class="field-error"></small>
+          Email
+          <input name="email" type="email" placeholder="you@example.com">
+          <small class="field-error"></small>
         </label>
 
         <label>
-            Mobile number
-            <input name="phone" type="tel" maxlength="10"
-            placeholder="10-digit Indian mobile number">
-            <small class="field-error"></small>
+          Mobile number
+          <input name="phone" type="tel" maxlength="10"
+                placeholder="10-digit Indian mobile number">
+          <small class="field-error"></small>
         </label>
 
         <label>
-            Payment method
-            <select name="paymentMethod" id="paymentMethod">
-              <option value="upi">UPI</option>
-              <option value="card">Debit / Credit Card</option>
-              <option value="wallet">Wallet</option>
-            </select>
+          Payment method
+          <select name="paymentMethod" id="paymentMethod">
+            <option value="upi">UPI</option>
+            <option value="card">Debit / Credit Card</option>
+            <option value="wallet">Wallet</option>
+          </select>
         </label>
 
         <label id="upiBox">
